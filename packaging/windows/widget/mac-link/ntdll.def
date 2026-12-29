@@ -1,0 +1,8 @@
+LIBRARY ntdll.dll
+EXPORTS
+NtCreateFile
+NtCreateNamedPipeFile
+NtOpenFile
+NtReadFile
+NtWriteFile
+RtlNtStatusToDosError
