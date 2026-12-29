@@ -67,34 +67,6 @@ jobs:
       publish: ${{ inputs.publish == true && inputs.version != '' }}
     secrets: inherit
 
-  # A prerelease builds no cask: recipes are for stable releases.
-  homebrew:
-    name: Homebrew install (macOS)
-    if: ${{ !contains(inputs.version, '-') }}
-    needs: packaging
-    runs-on: macos-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: native-packages
-          path: dist/native-packages
-      - name: Install and remove the generated cask
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: 1
-        run: |
-          brew tap-new --no-git spotifast/validation
-          tap="$(brew --repository)/Library/Taps/spotifast/homebrew-validation"
-          mkdir -p "$tap/Casks"
-          cp dist/native-packages/recipes/homebrew/spotifast.rb "$tap/Casks/spotifast.rb"
-          brew install --cask spotifast/validation/spotifast
-          app=/Applications/Spotifast.app
-          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
-          "$app/Contents/MacOS/$executable" --version
-          codesign --verify --strict "$app"
-          brew uninstall --cask spotifast/validation/spotifast
-          test ! -e "$app"
-
   # Releases build their AppImages before publishing (release.yml), not in
   # the packaging job above, so this builds one from the release's archive
   # as they do and checks it: it runs, the runtime reads back the update

@@ -1,12 +1,6 @@
 name: Docs
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - docs/**
-      - .github/workflows/docs.yml
-      - .github/scripts/indexnow.rb
   release:
     types: [published]
   # The release workflow calls this once a stable release is published, so
