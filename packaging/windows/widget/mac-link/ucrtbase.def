@@ -1,0 +1,14 @@
+LIBRARY ucrtbase.dll
+EXPORTS
+ceil
+ceilf
+expf
+floor
+floorf
+fma
+fmodf
+round
+roundf
+sin
+sinf
+truncf

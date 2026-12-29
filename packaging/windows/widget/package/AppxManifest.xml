@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap10 com rescap">
+  <Identity Name="Spotifast.WidgetTest" Publisher="CN=SpotifastWidgetTest" Version="1.2.0.0" ProcessorArchitecture="x64"/>
+  <Properties>
+    <DisplayName>Spotifast Preview</DisplayName>
+    <PublisherDisplayName>Spotifast Preview</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+  </Properties>
+  <Resources><Resource Language="en-us"/></Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0"/>
+  </Dependencies>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust"/>
+    <rescap:Capability Name="unvirtualizedResources"/>
+  </Capabilities>
+  <Applications>
+    <Application Id="WidgetTest" Executable="spotifast-widget-preview.exe" uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
+      <uap:VisualElements AppListEntry="none" DisplayName="Spotifast Preview" Description="Previews Spotifast's Now Playing widget"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png"/>
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="spotifast-widget-preview.exe" Arguments="--widget-provider" DisplayName="Spotifast Preview">
+              <com:Class Id="1D0C2B7E-5A43-4C1B-9F0E-6B8E3D52A7C4" DisplayName="Spotifast Preview"/>
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.widgets" DisplayName="Spotifast Preview" Id="SpotifastWidgetTest" PublicFolder="Public">
+            <uap3:Properties>
+              <WidgetProvider>
+                <ProviderIcons><Icon Path="Assets\StoreLogo.png"/></ProviderIcons>
+                <Activation><CreateInstance ClassId="1D0C2B7E-5A43-4C1B-9F0E-6B8E3D52A7C4"/></Activation>
+                <Definitions>
+                  <Definition Id="NowPlaying" DisplayName="Spotifast: Now Playing" Description="The playing song and its controls" AllowMultiple="false">
+                    <Capabilities>
+                      <Capability><Size Name="small"/></Capability>
+                      <Capability><Size Name="medium"/></Capability>
+                      <Capability><Size Name="large"/></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="Assets\StoreLogo.png"/></Icons>
+                      <Screenshots><Screenshot Path="Assets\NowPlaying.png" DisplayAltText="The playing song and its controls"/></Screenshots>
+                      <DarkMode/>
+                      <LightMode/>
+                    </ThemeResources>
+                  </Definition>
+                  <Definition Id="AlbumCover" DisplayName="Spotifast: Album Cover" Description="The playing song on its cover" AllowMultiple="false">
+                    <Capabilities>
+                      <Capability><Size Name="small"/></Capability>
+                      <Capability><Size Name="medium"/></Capability>
+                      <Capability><Size Name="large"/></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="Assets\StoreLogo.png"/></Icons>
+                      <Screenshots><Screenshot Path="Assets\AlbumCover.png" DisplayAltText="The playing song on its cover"/></Screenshots>
+                      <DarkMode/>
+                      <LightMode/>
+                    </ThemeResources>
+                  </Definition>
+                  <Definition Id="Controls" DisplayName="Spotifast: Controls" Description="Playback, shuffle, repeat and volume" AllowMultiple="false">
+                    <Capabilities>
+                      <Capability><Size Name="small"/></Capability>
+                      <Capability><Size Name="medium"/></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="Assets\StoreLogo.png"/></Icons>
+                      <Screenshots><Screenshot Path="Assets\Controls.png" DisplayAltText="Playback, shuffle, repeat and volume"/></Screenshots>
+                      <DarkMode/>
+                      <LightMode/>
+                    </ThemeResources>
+                  </Definition>
+                  <Definition Id="Devices" DisplayName="Spotifast: Devices" Description="Choose where the music plays" AllowMultiple="false">
+                    <Capabilities>
+                      <Capability><Size Name="small"/></Capability>
+                      <Capability><Size Name="medium"/></Capability>
+                      <Capability><Size Name="large"/></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="Assets\StoreLogo.png"/></Icons>
+                      <Screenshots><Screenshot Path="Assets\Devices.png" DisplayAltText="Choose where the music plays"/></Screenshots>
+                      <DarkMode/>
+                      <LightMode/>
+                    </ThemeResources>
+                  </Definition>
+                </Definitions>
+              </WidgetProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <!-- Lets the Widgets Board, a separate process, call the provider. -->
+  <Extensions>
+    <Extension Category="windows.activatableClass.proxyStub">
+      <ProxyStub ClassId="00000355-0000-0000-C000-000000000046">
+        <Path>Microsoft.Windows.Widgets.winmd</Path>
+        <Interface Name="Microsoft.Windows.Widgets.Providers.IWidgetProvider" InterfaceId="5C5774CC-72A0-452D-B9ED-075C0DD25EED"/>
+      </ProxyStub>
+    </Extension>
+  </Extensions>
+</Package>
